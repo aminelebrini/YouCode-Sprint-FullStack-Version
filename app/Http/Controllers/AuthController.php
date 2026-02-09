@@ -17,7 +17,12 @@ class AuthController extends Controller
 
     public function show()
     {
-        return view('home');
+        if (request()->expectsJson()) {
+            return response()->json([
+                'message' => 'Veuillez vous connecter',
+            ]);
+        }
+            return view('home');
     }
 
     public function login(Request $request)
